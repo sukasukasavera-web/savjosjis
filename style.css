@@ -1,0 +1,57 @@
+:root{--bg:#07111f;--card:#0f1e33;--text:#e6f0fb;--muted:#9db1ca;--accent:#3ee6a8;--line:#22405f;--on:#04140d}
+:root.light{--bg:#f4f8fc;--card:#fff;--text:#10233a;--muted:#48607c;--accent:#08704d;--line:#c9d9ea;--on:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
+.mono{font-family:ui-monospace,Consolas,monospace;color:var(--muted);font-size:.9rem}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-weight:700;margin-right:auto}a{color:inherit;text-decoration:none}
+nav{display:flex;gap:16px}nav a:hover,nav a.active{color:var(--accent)}
+button{font:inherit;cursor:pointer;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+#menu{display:none}
+.led{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent)}
+section{max-width:1000px;margin:auto;padding:56px 20px}
+h1{font-size:clamp(2.2rem,7vw,4rem);line-height:1.1;margin:12px 0}
+h2{margin-bottom:24px}h2::before{content:"> ";color:var(--accent)}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;align-items:center}
+.hero p{margin-bottom:16px}.role{color:var(--accent);min-height:1.6em}
+.avatar{position:relative;width:min(260px,70vw);aspect-ratio:1;justify-self:center;border-radius:50%;border:3px solid var(--accent);display:grid;place-items:center;font-size:3rem;overflow:hidden;background:var(--card)}
+.avatar img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.btn{display:inline-block;background:var(--accent);color:var(--on);border:1px solid var(--accent);border-radius:8px;padding:9px 18px;font-weight:600;margin:0 6px 8px 0}
+.btn.ghost{background:transparent;color:var(--text)}
+.topo{text-align:center}
+.map{position:relative;height:340px;margin-top:16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map path{stroke:var(--accent);stroke-width:1.5;fill:none;stroke-dasharray:6 6;vector-effect:non-scaling-stroke;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-12}}
+.map a,.core{position:absolute;left:calc(var(--x,50)*1%);top:calc(var(--y,50)*1%);transform:translate(-50%,-50%);background:var(--bg);border:1px solid var(--accent);border-radius:20px;padding:5px 12px;font-size:.85rem}
+.map a:hover,.map a:focus,.core{background:var(--accent);color:var(--on)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--accent)}
+.card h3{margin-bottom:8px}[hidden]{display:none!important}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin-bottom:12px}
+.chips li{border:1px solid var(--line);border-radius:20px;padding:3px 12px}
+.line{list-style:none;border-left:2px solid var(--line)}
+.line li{position:relative;padding:0 0 24px 22px}
+.line li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.filters [aria-pressed=true]{background:var(--accent);color:var(--on)}
+details{margin-top:12px;cursor:pointer}
+mark{background:rgba(255,200,60,.18);color:inherit;border-bottom:1px dashed #e0a800}
+.js .reveal{opacity:0;transform:translateY(24px);transition:.6s}.js .reveal.show{opacity:1;transform:none}
+footer{text-align:center;padding:24px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+ #menu{display:block}
+ nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--card);padding:16px 20px}
+ nav.open{display:flex}
+ .hero{grid-template-columns:1fr}.avatar{order:-1}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Latar 3D */
+:root:not(.light){--bg:#050510;--card:rgba(17,20,44,.72)}
+#scene{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.7}
+.card,.map{backdrop-filter:blur(6px)}
+nav{background-clip:padding-box}
+@media(max-width:760px){nav{background:var(--bg)}#scene{opacity:.35}}
